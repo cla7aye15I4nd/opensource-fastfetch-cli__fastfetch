@@ -1,6 +1,8 @@
 # Unreleased
 
 Bugfixes:
+* Fixed a regression from 2.73.0 where `logo.source` paths relying on `~` or environment variable expansion failed on Android builds that link `libandroid-wordexp`, making the Logo module fall back to the detected distro logo. (#2869, Logo, Android)
+* Fixed format strings dropping combining marks at the last visible column and adding an unnecessary ellipsis. (#2866, General)
 * Fixed `{march}` reporting `unknown` instead of `x86_64-v1` on older CPUs with SSE2 but no XSAVE, such as the Core 2 Duo. (#1529, CPU)
 * Fixed MediaTek and Ralink routers reporting the board name instead of the CPU model, e.g. `archer-c6u-v1` instead of `MT7621`. (#1529, CPU, Linux)
 * Fixed sizes just below a prefix boundary being printed as `1024.00 KiB` instead of `1.00 MiB` after rounding, which with `display.size.ndigits: 0` affected everything from 1023.5 up. (#2842, General)
@@ -12,6 +14,7 @@ Bugfixes:
 * Fixed format placeholders `{5}` to `{8}` swapping received and sent values. They now follow the documented order: `rx-bytes`, `tx-bytes`, `rx-packets`, `tx-packets`. (NetIO)
 * Fixed time remaining missing on batteries that report energy (`energy_now` / `power_now`) instead of charge, as the ACPI driver does when the firmware reports in mWh. A rate close to zero no longer overflows into a bogus time either. (Battery, Linux)
 * Fixed `percent.green` and `percent.yellow` in JSON configs silently treating non-integer values and integers above `INT32_MAX` (such as `4294967296`) as `0`. (General)
+* Fixed Nix user packages not being detected on macOS when the profile is at `$XDG_STATE_HOME/nix/profile` (`use-xdg-base-directories`), and fixed them being counted twice on Linux when `~/.nix-profile` points to the same profile. (Packages, macOS / Linux)
 
 Logos:
 * Added Zinnia (#2472)
