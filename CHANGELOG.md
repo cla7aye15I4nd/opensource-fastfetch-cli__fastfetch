@@ -1,5 +1,8 @@
 # Unreleased
 
+Features:
+* Added CPU and GPU temperature detection from Apple Silicon SMC hwmon sensors for Aurora Linux. (CPU / GPU, Linux)
+
 Bugfixes:
 * Fixed a regression from 2.73.0 where `logo.source` paths relying on `~` or environment variable expansion failed on Android builds that link `libandroid-wordexp`, making the Logo module fall back to the detected distro logo. (#2869, Logo, Android)
 * Fixed format strings dropping combining marks at the last visible column and adding an unnecessary ellipsis. (#2866, General)
@@ -20,8 +23,20 @@ Bugfixes:
 * Fixed CMake picking up a Lua older than 5.3 when `ENABLE_LUA` is enabled, which failed to compile. Lua 5.3 or newer is now required. (CMake)
 * Fixed negative values that round to zero being printed with a minus sign, e.g. `-0.00` instead of `0.00`. (General)
 * Fixed Chocolatey package counting when its directory spans multiple batches. (#2839, Packages, Windows)
+* Overall LocalIP detection fixes and improvements
+    * Fixed `defaultRouteOnly` and `is-default-route` selecting the wrong interface for IPv4 and IPv6 on Linux by considering only unicast routes from the main routing table. (Linux)
+    * Fixed `defaultRouteOnly` and `is-default-route` on BSD, macOS, iOS, tvOS and SunOS by requesting exact `/0` routes and validating routing socket responses. (BSD / Apple / SunOS)
+    * Fixed `defaultRouteOnly` and `is-default-route` on Haiku by validating route flags, interface state and source addresses, and selecting the best default route. (Haiku)
+    * Fixed `defaultRouteOnly` and `is-default-route` on GNU/Hurd by parsing dotted-decimal `/proc/route` addresses, checking route flags, interface state and metric, and reporting the preferred IPv4 source address. (GNU/Hurd)
+    * Fixed showing the interface index embedded in link-local IPv6 addresses on NetBSD and OpenBSD. (NetBSD / OpenBSD)
+    * Fixed reporting invalid MAC addresses for interfaces whose link-layer address is missing or not a 6-byte Ethernet address.
+    * Fixed prefix length detection when an interface has no netmask or a truncated one, and printing `/0` for zero netmasks instead of omitting the prefix.
+    * Fixed selecting tentative, duplicated, optimistic or detached IPv6 addresses over usable ones, and falling back to such addresses when no usable address exists. Deprecated and temporary addresses are now used only as a fallback, after preferred-source, global, unique-local and link-local addresses.
+    * Fixed IPv6 type detection on Linux ignoring interface names and the flags of non-global addresses from `/proc/net/if_inet6`. (Linux)
+    * Fixed `{speed}` on BSD and macOS treating non-Ethernet media as Ethernet, and now using the system baudrate table where available instead of a hard-coded subtype switch. (BSD / macOS)
 
 Logos:
+* Added Fedora Aurora
 * Added Zinnia (#2472)
 * Updated the Oreon OS logo (#2632)
 

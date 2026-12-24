@@ -686,6 +686,7 @@ if(LINUX)
         src/common/impl/FFPlatform_unix.c
         src/common/impl/binary_linux.c
         src/common/impl/kmod_linux.c
+        src/common/linux/macsmc.c
         src/detection/battery/battery_linux.c
         src/detection/bios/bios_linux.c
         src/detection/board/board_linux.c
@@ -1140,7 +1141,7 @@ elseif(OpenBSD)
 elseif(iOS)
     list(APPEND LIBFASTFETCH_SRC
         src/common/impl/io_unix.c
-        src/common/impl/netif_apple.c
+        src/common/impl/netif_bsd.c
         src/common/impl/networking_linux.c
         src/common/impl/processing_linux.c
         src/common/impl/sysctl.c
@@ -1249,7 +1250,7 @@ elseif(iOS)
 elseif(APPLE)
     list(APPEND LIBFASTFETCH_SRC
         src/common/impl/io_unix.c
-        src/common/impl/netif_apple.c
+        src/common/impl/netif_bsd.c
         src/common/impl/networking_linux.c
         src/common/impl/processing_linux.c
         src/common/impl/sysctl.c
@@ -1430,7 +1431,7 @@ elseif(SunOS)
     list(APPEND LIBFASTFETCH_SRC
         src/common/impl/dbus.c
         src/common/impl/io_unix.c
-        src/common/impl/netif_apple.c
+        src/common/impl/netif_bsd.c
         src/common/impl/networking_linux.c
         src/common/impl/processing_linux.c
         src/common/impl/FFPlatform_unix.c
