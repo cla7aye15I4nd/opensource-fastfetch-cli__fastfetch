@@ -19,6 +19,8 @@ Bugfixes:
 * Fixed missing CPU model and frequency on m68k. (#1529, CPU, Linux)
 * Fixed WSL virtiofs mounts (`.wslconfig` `virtiofs=true`) not being shown by the Disk module. (#2854, Disk, Linux)
 * Fixed a regression from 2.70.0 where FAT32, exFAT and UDF volumes, such as USB drives, SD cards and DVDs, were not shown. CDFS volumes are shown again as well. (Disk, Windows)
+* Fixed the total number of files being cut to 32 bits, e.g. `705032704` instead of `5000000000`. This affected APFS and ZFS volumes with a lot of free space. (Disk)
+* Fixed a regression from 2.62.0 where `namePrefix` hid the disks matching the prefix and showed all others. (PhysicalDisk, macOS)
 * Fixed format placeholders `{5}` to `{8}` swapping received and sent values. They now follow the documented order: `rx-bytes`, `tx-bytes`, `rx-packets`, `tx-packets`. (#2853, NetIO)
 * Fixed time remaining missing on batteries that report energy (`energy_now` / `power_now`) instead of charge, as the ACPI driver does when the firmware reports in mWh. A rate close to zero no longer overflows into a bogus time either. (#2852, Battery, Linux)
 * Fixed `percent.green` and `percent.yellow` in JSON configs silently treating non-integer values and integers above `INT32_MAX` (such as `4294967296`) as `0`. (General)
@@ -40,6 +42,10 @@ Bugfixes:
     * Fixed Windows IPv6 address selection not following the same rules as other platforms: deprecated and random-suffix temporary addresses are now used only as a fallback, unusable addresses are skipped, and automatic mode picks the highest-ranked address instead of the first one returned by the system. (Windows)
     * Fixed IPv6 type detection on Linux ignoring interface names and the flags of non-global addresses from `/proc/net/if_inet6`. (Linux)
     * Fixed `{speed}` on BSD and macOS treating non-Ethernet media as Ethernet, and now using the system baudrate table where available instead of a hard-coded subtype switch. (BSD / macOS)
+* Fixed building when the Vulkan or OpenCL loader is installed without its headers, as with `vulkan-icd-loader` and `ocl-icd` on Arch Linux. The library is now treated as missing. (Vulkan / OpenCL, Linux)
+* Fixed the JSON schema offering `general.escapeBedrock`, which was removed and makes fastfetch reject the config, and the help listing the removed `--wmi-timeout` option. (General)
+* Fixed outdated defaults of `display.disableLinewrap`, `display.hideCursor` and `disk.showReadOnly` in the JSON schema, and of `--disable-linewrap`, `--fraction-ndigits` and `--temp-ndigits` in the help. (General / Disk)
+* Fixed `showType: "ipv6"` finding no DNS servers when `/etc/resolv.conf` only lists the local stub of `systemd-resolved` or NetworkManager. (DNS, Linux)
 
 Logos:
 * Added Fedora Aurora
