@@ -2713,6 +2713,13 @@ if (BUILD_TESTS)
         PRIVATE libfastfetch
     )
 
+    add_executable(fastfetch-test-time
+        tests/time.c
+    )
+    target_link_libraries(fastfetch-test-time
+        PRIVATE libfastfetch
+    )
+
     add_executable(fastfetch-test-strutil
         tests/strutil.c
     )
@@ -2752,6 +2759,13 @@ if (BUILD_TESTS)
         tests/size.c
     )
     target_link_libraries(fastfetch-test-size
+        PRIVATE libfastfetch
+    )
+
+    add_executable(fastfetch-test-font
+        tests/font.c
+    )
+    target_link_libraries(fastfetch-test-font
         PRIVATE libfastfetch
     )
 
@@ -2816,12 +2830,14 @@ if (BUILD_TESTS)
     add_test(NAME test-format COMMAND fastfetch-test-format)
     add_test(NAME test-color COMMAND fastfetch-test-color)
     add_test(NAME test-duration COMMAND fastfetch-test-duration)
+    add_test(NAME test-time COMMAND fastfetch-test-time)
     add_test(NAME test-strutil COMMAND fastfetch-test-strutil)
     add_test(NAME test-networking COMMAND fastfetch-test-networking)
     add_test(NAME test-base64 COMMAND fastfetch-test-base64)
     add_test(NAME test-parsing COMMAND fastfetch-test-parsing)
     add_test(NAME test-properties COMMAND fastfetch-test-properties)
     add_test(NAME test-size COMMAND fastfetch-test-size)
+    add_test(NAME test-font COMMAND fastfetch-test-font)
     add_test(NAME test-frequency COMMAND fastfetch-test-frequency)
     add_test(NAME test-percent COMMAND fastfetch-test-percent)
     add_test(NAME test-temps COMMAND fastfetch-test-temps)
