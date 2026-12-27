@@ -50,6 +50,7 @@ Bugfixes:
 * Fixed wrong values of `display.bar.width`, `display.percent.width`, `display.key.width` and `display.key.paddingLeft` being accepted silently, e.g. an empty bar with `"width": "20"` or `--bar-width 256`. They now stop with an error, and so do integers above `INT32_MAX` in `temp.green` and `temp.yellow`. (General)
 * Fixed wrong numbers in the JSON config being read as `0`, cut to 32 bits or turned into huge values instead of being rejected, e.g. no output with `"processes": "3"` in the Top module, or a broken layout with `"width": -1` in `logo`. (General / Logo / Brightness / PublicIP / Top / Weather)
 * Fixed Nix user packages not being detected on macOS when the profile is at `$XDG_STATE_HOME/nix/profile` (`use-xdg-base-directories`), and fixed them being counted twice on Linux when `~/.nix-profile` points to the same profile. (Packages, macOS / Linux)
+* Fixed Nix packages being counted twice for the root user, whose profile usually is the default profile. (Packages, Linux / macOS)
 * Fixed building on Windows when DXCore headers are not installed. (GPU, Windows)
 * Fixed song length, progress and cover art missing for MPRIS players that send title, artist, album and url first, such as mpv with mpv-mpris. This also made `logo.source: "media-cover"` show no cover for them. (#2870, Media, Linux)
 * Fixed removable drives without a partition table, such as DVDs and some USB drives, not being reported as external. (Disk, Linux)
@@ -57,6 +58,7 @@ Bugfixes:
 * Fixed CMake picking up a Lua older than 5.3 when `ENABLE_LUA` is enabled, which failed to compile. Lua 5.3 or newer is now required. (CMake)
 * Fixed negative zero being printed with a minus sign, e.g. `-0` or `-0.00` instead of `0` or `0.00`. (General)
 * Fixed Chocolatey package counting when its directory spans multiple batches. (#2839, Packages, Windows)
+* Fixed signing keys (`gpg-pubkey`) being counted as `rpm` packages on openSUSE, Amazon Linux 2, Photon OS and others, and packages in RPM v6 format not being counted. (Packages, Linux)
 * Fixed missing protocol, band, channel, signal quality and rates on Windows 11 24H2 and later when location services are turned off. As on macOS, the SSID and BSSID are shown as `<redacted>` then. (Wifi, Windows)
 * Overall LocalIP detection fixes and improvements
     * Fixed `defaultRouteOnly` and `is-default-route` selecting the wrong interface for IPv4 and IPv6 on Linux by considering only unicast routes from the main routing table. (Linux)
