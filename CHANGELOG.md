@@ -6,6 +6,8 @@ Changes:
 * Changed the LocalIp module's JSON result: `ipv4` and `ipv6` are now arrays of `{ "addr", "prefixLen", "type" }` objects instead of comma-joined strings. `addr` no longer carries the `/N` suffix (it is reported separately in `prefixLen` when `showPrefixLen` is enabled), `type` exposes the address scope and, for IPv6, its state flags, `flags` is now an array of strings instead of a comma-joined string, and `{ipv4}`, `{ipv6}` and `{flags}` are passed as string lists to custom `format` strings (Lua scripts receive them as tables, plain text joins them with `, `). (LocalIp)
 
 Features:
+* Added SpringBoard as the window manager on iOS, with its version read from `SpringBoard.app/Info.plist`. (DisplayServer / WM, iOS)
+* Added iGhostVT terminal detection on iOS: pretty name, version from the app bundle's `Info.plist`, and terminal font family/size from its Ghostty preferences. (Terminal / TerminalFont, iOS)
 * Added `kitty-stream` logo type, which streams the image file to the terminal using the Kitty graphics protocol without decoding it. (Logo)
 * Added CPU and GPU temperature detection from Apple Silicon SMC hwmon sensors for Aurora Linux. (CPU / GPU, Linux)
 * Added detection of loaded Tiny Core Linux extensions. (#1203, Packages, Linux)
@@ -13,6 +15,9 @@ Features:
 * Detected online USB and wireless power supplies as battery status flags on Linux. (#2908, Battery, Linux)
 
 Bugfixes:
+* Fixed Wallpaper detection on iOS 17+ when the active wallpaper is a PosterKit/WallpaperKit poster, falling back to the legacy SpringBoard preferences if unavailable. (Wallpaper, iOS)
+* Fixed WM Theme detection on iOS always reporting Light by reading the `uikitservices` appearance preference instead of the CLI process's trait collection; Automatic mode reports `Auto` when no resolved style is available. (WMTheme, iOS)
+* Fixed iOS config directory and dpkg package count detection on RootHide and rootful layouts by deriving the bootstrap path from the executable path. (Common / Packages, iOS)
 * Fixed `PATH` executable lookup matching directories as executables on Unix. (Common)
 * Fixed the Editor module reporting `alts` or `busybox` when `$VISUAL` / `$EDITOR` points to a libalternatives or BusyBox link, e.g. `EDITOR=vim` on openSUSE Tumbleweed or `EDITOR=vi` on Alpine. (Editor, Linux)
 * Fixed the Users module reading past user names, host names and session names that fill their whole utmp field, which has no terminating NUL then; e.g. a 32-character user name was followed by the host name. (Users)
@@ -21,6 +26,7 @@ Bugfixes:
 * Fixed `percent.type` in JSON configs and `--percent-type` accepting values above 255 by cutting them to 8 bits, e.g. `--percent-type 256` silently dropping the percentage. They now stop with an error. (General)
 * Fixed the Codec module's legacy `useVulkan: false` option forcing Vulkan instead of the platform API, and its deprecation notice. (Codec)
 * Fixed 13-byte EDID monitor names being replaced by vendor and model codes. (#2898, Display / Brightness)
+* Fixed property values retaining a carriage return from CRLF line endings, including KDE cursor themes and sizes. (#2924, Common)
 * Fixed Alacritty font detection ignoring TOML tables, so that `[font.bold]`, `[font.italic]` or `[colors]` could replace the font, and `style` in `[font.normal]` was ignored. (TerminalFont)
 * Fixed Terminator font detection reporting `Mono (10pt)` if the system font is used, since Terminator doesn't save default values. (TerminalFont, Linux)
 * Fixed Xfce Terminal font detection failing with `Couldn't find FontName` or reporting the system font if no font has been chosen, instead of its default `Monospace (12pt)`. (TerminalFont, Linux)
@@ -83,6 +89,7 @@ Bugfixes:
 * Fixed GPUs being listed more than once when a virtual display is installed. (Codec, Windows)
 * Fixed `{days-of-year}` and `{years-fraction}` showing values such as `49710` days and `136.82` years shortly before an anniversary, and `{years}` being one too high or too low around it. (Disk / Uptime / Users)
 * Fixed font sizes set in pixels being shown as points (GTK, e.g. `12px`) or as `-1pt` (Qt), and font styles not being shown with Qt 6.11+. (Font / TerminalFont, Linux)
+* Fixed `{week}` changing on the weekday of 1 January instead of on Monday, e.g. Monday, 28 December 2026 shown as week 52. It is the ISO 8601 week now. (DateTime)
 
 Logos:
 * Added Fedora Aurora
