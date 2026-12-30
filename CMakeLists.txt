@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21.0) # C_STANDARD C17 and C23
 
 project(fastfetch
-    VERSION 2.73.1
+    VERSION 2.74.0
     LANGUAGES C
     DESCRIPTION "Fast neofetch-like system information tool"
     HOMEPAGE_URL "https://github.com/fastfetch-cli/fastfetch"
@@ -2638,14 +2638,6 @@ if(NOT WIN32)
         CHECK_INCLUDE_FILE("pthread_np.h" HAVE_PTHREAD_NP)
         if(HAVE_PTHREAD_NP)
             target_compile_definitions(libfastfetch PUBLIC FF_HAVE_PTHREAD_NP=1)
-            set(CMAKE_REQUIRED_INCLUDES ${CMAKE_REQUIRED_INCLUDES} pthread_np.h)
-        endif()
-        set(CMAKE_REQUIRED_LIBRARIES ${CMAKE_REQUIRED_LIBRARIES} Threads::Threads)
-        check_function_exists("pthread_timedjoin_np" HAVE_TIMEDJOIN_NP)
-        if(HAVE_TIMEDJOIN_NP)
-            target_compile_definitions(libfastfetch PUBLIC FF_HAVE_TIMEDJOIN_NP=1)
-        else()
-            message(WARNING "pthread_timedjoin_np was not found; networking timeout will not work")
         endif()
     endif()
 elseif(HAVE_WINRT)
@@ -3046,6 +3038,10 @@ if(APPLE)
     else()
         string(TOLOWER "${CMAKE_PROJECT_NAME}-macos-${_FF_CPACK_ARCH}" CPACK_PACKAGE_FILE_NAME) # use macos instead of darwin
     endif()
+elseif(OHOS)
+    # OHOS forces IS_MUSL on, so it has to be tested before IS_MUSL, or the package would be
+    # named like the musl Linux build.
+    string(TOLOWER "${CMAKE_PROJECT_NAME}-ohos-${CMAKE_SYSTEM_PROCESSOR}" CPACK_PACKAGE_FILE_NAME)
 elseif(IS_MUSL)
     string(TOLOWER "${CMAKE_PROJECT_NAME}-musl-${CMAKE_SYSTEM_PROCESSOR}" CPACK_PACKAGE_FILE_NAME)
 else()

@@ -1,4 +1,4 @@
-# Unreleased
+# 2.74.0
 
 Changes:
 * Fastfetch on Windows no longer discovers configuration files in ProgramData due to security concerns. (Windows)
@@ -26,7 +26,10 @@ Features:
     * Added SpringBoard as the window manager
 
 Bugfixes:
+* Fixed the Command module defaulting to a nonexistent `/bin/sh` on iOS; the bootstrap root is now derived and validated once in `FFPlatform` and shared by iOS detections. (Command / Packages / Terminal / TerminalFont, iOS)
+* Fixed PublicIp and Weather modules hanging on a stalled TCP connection when a timeout is configured. (Common / PublicIp / Weather)
 * Fixed building with Linux kernel headers older than 6.3. (GPU, Linux)
+* Fixed `kitty-stream` and fixed-size `kitty-direct` image logos not displaying through tmux passthrough due to incorrectly escaped terminators. (Logo)
 * Fixed the Mouse and Keyboard modules listing the same device multiple times by deduplicating devices with matching names and serial numbers. (#2937, Mouse / Keyboard)
 * Fixed Wallpaper detection on iOS 17+ when the active wallpaper is a PosterKit/WallpaperKit poster, falling back to the legacy SpringBoard preferences if unavailable. (Wallpaper, iOS)
 * Fixed WM Theme detection on iOS always reporting Light by reading the `uikitservices` appearance preference instead of the CLI process's trait collection; Automatic mode reports `Auto` when no resolved style is available. (WMTheme, iOS)
