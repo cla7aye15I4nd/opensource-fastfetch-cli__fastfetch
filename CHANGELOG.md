@@ -26,6 +26,8 @@ Features:
     * Added SpringBoard as the window manager
 
 Bugfixes:
+* Fixed building with Linux kernel headers older than 6.3. (GPU, Linux)
+* Fixed the Mouse and Keyboard modules listing the same device multiple times by deduplicating devices with matching names and serial numbers. (#2937, Mouse / Keyboard)
 * Fixed Wallpaper detection on iOS 17+ when the active wallpaper is a PosterKit/WallpaperKit poster, falling back to the legacy SpringBoard preferences if unavailable. (Wallpaper, iOS)
 * Fixed WM Theme detection on iOS always reporting Light by reading the `uikitservices` appearance preference instead of the CLI process's trait collection; Automatic mode reports `Auto` when no resolved style is available. (WMTheme, iOS)
 * Fixed iOS config directory and dpkg package count detection on RootHide and rootful layouts by deriving the bootstrap path from the executable path. (Common / Packages, iOS)
@@ -101,6 +103,7 @@ Bugfixes:
 * Fixed GPUs being listed more than once when a virtual display is installed. (Codec, Windows)
 * Fixed `{days-of-year}` and `{years-fraction}` showing values such as `49710` days and `136.82` years shortly before an anniversary, and `{years}` being one too high or too low around it. (Disk / Uptime / Users)
 * Fixed font sizes set in pixels being shown as points (GTK, e.g. `12px`) or as `-1pt` (Qt), and font styles not being shown with Qt 6.11+. (Font / TerminalFont, Linux)
+* Fixed Pango font variations and features being included in the family name and hiding the font size. (Font / TerminalFont, Linux)
 * Fixed `{week}` changing on the weekday of 1 January instead of on Monday, e.g. Monday, 28 December 2026 shown as week 52. It is the ISO 8601 week now. (DateTime)
 * Fixed terminal font detection for Muxy Beta on macOS. (TerminalFont, macOS)
 
